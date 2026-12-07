@@ -67,9 +67,6 @@
     <button class="btn" id="copyBtn">Copy IMEI</button>
     <button class="btn" id="clearBtn">Clear</button>
   </div>
-  <div class="row">
-    <button class="btn btn-primary" id="kymBtn">Govt KYM Check (Sanchar Saathi)</button>
-  </div>
 </div>
 
 <h2>Choose brand</h2>
@@ -92,6 +89,12 @@
 </div>
 
 <div class="card" style="margin-top:16px">
+  <label>Govt check — stolen / lost / genuine</label>
+  <div class="row"><button class="btn btn-primary" id="kymBtn">Govt KYM Check (Sanchar Saathi)</button></div>
+  <div class="tip" style="margin-top:8px">Or SMS <b>KYM &lt;IMEI&gt;</b> to <b>14422</b>.</div>
+</div>
+
+<div class="card">
   <label>Recent checks (this phone only)</label>
   <div id="history"><div class="muted" style="padding:8px 2px;font-size:13px">No checks yet.</div></div>
 </div>
@@ -251,6 +254,7 @@ function pageCheck(brandName, url){
 }
 
 document.querySelectorAll('.brand').forEach(btn=>{
+  btn.addEventListener('pointerdown', ()=>{ if(document.activeElement===input) input.blur(); });
   btn.addEventListener('click', async ()=>{
     const name=btn.querySelector('.bname').textContent;
     await copyImei();
